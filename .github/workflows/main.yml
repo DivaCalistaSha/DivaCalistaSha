@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hermit Crab's New Home</title>
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(#aee1f9, #fdf6ec);
+      color: #2b2b2b;
+      text-align: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+    .story {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 2rem;
+      animation: fadeIn 1.5s ease;
+    }
+    img {
+      width: 220px;
+      margin: 1rem auto;
+      display: block;
+    }
+    button {
+      background-color: #7ec8e3;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background-color: #5db6d6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    audio {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop volume="0.3">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_03e9dbcf23.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="story" id="story">
+    <h1>The Hermit Crab's New Home 🐚</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616490.png" alt="Hermit Crab">
+    <p id="text">The little hermit crab can’t understand <br>Why would anyone leave their shells and be so bland?<br>His shell is his home; round, shiny, and neat<br>Is there a soul that would trade this comfort for heat?</p>
+    <button onclick="nextPage()">Next →</button><br>
+    <button onclick="readAloud()">🔊 Read Aloud</button>
+  </div>
+
+  <script>
+    const pages = [
+      `The little hermit crab can’t understand <br>Why would anyone leave their shells and be so bland?<br>His shell is his home; round, shiny, and neat<br>Is there a soul that would trade this comfort for heat?`,
+
+      `For risk? For the cold? For the vast open seas?<br>He thinks, “There’s already plenty in this small shell for me.”<br>His shell keeps his body hidden away,<br>His claws tucked in tightly, for there are no threats to dissuade.`,
+
+      `But the winds carry whispers from the sea<br>Of older crabs telling their shells, “No thanks, not for me!”<br>They share their wisdom with the other little hermit crabs,<br>But our little hermit crab found it all to be terribly drab.`,
+
+      `He doesn’t feel the need for change,<br>Thinking all of it must feel so foreign and strange<br>He brushes off their talk, without much fret<br>He believes, “It’s not my turn. Just not yet.”`,
+
+      `But then he awakes in his shell one day,<br>In distress and disarray.<br>He’s too big, no, that’s not quite it.<br>The problem is, his shell doesn’t fit!`,
+
+      `He laughs and ignores his own twinge of pain—<br>The ache in his shell that feels hard to explain.<br>He wiggles and shifts, he sighs and he groans,<br>“This shell is my safety, my house, and my bones!”`,
+
+      `Even as he tries to deny it, he can’t help but feel his growing pains.<br>And to him the older crabs whisper, “To move is to gain.”<br>The thought made him tremble, his courage felt thin.<br>“What if I can’t find a new shell to live in?”`,
+
+      `His fears went on and on,<br>Leaving him to wonder, “how will I find protection?”<br>Then the tide around him starts to hum,<br>the song of the sea urging him to find a new conviction.`,
+
+      `Something within him stirs,<br>And he feels as if he’s a newly grown pearl in an oyster.<br>So out from his shell, he stepped soft and small,<br>Feeling colder, and braver, and freer through it all.`,
+
+      `A new shell awaited him, a new home for him to find comfort in,<br>And best of all, it was bigger, cleaner, almost made for him!<br>It had washed ashore with the morning sea<br>A chance for change, of who he could be.`,
+
+      `He shuffled toward it slowly, his heart and mind like a storm,<br>Then slipped himself in—and felt wonderfully warm.<br>His fears, his worries, all gone in an instant,<br>The memories of his old shell are almost distant.`,
+
+      `Yet still, the shell feels awkward, and wobbly, and so very new.<br>The thought of adjusting makes him feel a bit blue.<br>But he pushes forward, managing with the new weight,<br>Already he feels like there’s less on his plate.`,
+
+      `And so he went onward, his fears have been spared,<br>With courage to leave, and with joy to repair.<br>For growth isn’t easy. It rattles, it stings.<br>But oh, what great freedom a bigger shell brings.`
+    ];
+
+    let page = 0;
+    const text = document.getElementById('text');
+    const btn = document.querySelector('button');
+
+    function nextPage() {
+      page++;
+      if (page < pages.length) {
+        text.innerHTML = pages[page];
+        if (page === pages.length - 1) btn.textContent = 'The End';
+      } else {
+        document.getElementById('story').innerHTML = `<h1>The End 🌊</h1><p>Thank you for reading <strong>The Hermit Crab's New Home</strong>!</p>`;
+      }
+    }
+
+    function readAloud() {
+      const utterance = new SpeechSynthesisUtterance(text.innerText);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.1;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
